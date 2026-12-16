@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env*
+!.env.example
+*.log
+.local-users.json*
+ssl/
+coverage/
+.agents/
+.DS_Store
+Thumbs.db

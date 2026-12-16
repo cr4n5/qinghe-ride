@@ -1,0 +1,10 @@
+services:
+  app:
+    image: node:24-alpine
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "--env-file=.dev.vars", "local-server.mjs"]
+    volumes:
+      - ./:/app
+    ports:
+      - "127.0.0.1:8787:8787"

@@ -1,0 +1,7 @@
+# 复制为 .dev.vars 后填入真实值；.dev.vars 已被 Git 忽略。
+# 管理密码用于登录页面；DATA_KEY 用于加密保存的用户凭据。两者只要求非空。
+ADMIN_PASSWORD=
+DATA_KEY=
+# 可选，默认监听所有网卡的 8787 端口。
+HOST=0.0.0.0
+PORT=8787

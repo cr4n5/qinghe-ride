@@ -1,0 +1,24 @@
+{
+  "name": "qinghe-ride",
+  "version": "2.0.0",
+  "description": "青荷乘车码多用户服务，支持 Node.js、Docker 和 Cloudflare Workers。",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cr4n5/qinghe-ride.git"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.dev.vars local-server.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check worker.mjs && node --check local-server.mjs && node --check test.mjs",
+    "test": "node --test test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
