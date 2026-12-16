@@ -17,7 +17,8 @@ cd qinghe-ride
 | `.dev.vars.example` | 环境变量模板，不含真实凭据 |
 | `docker-compose.yml` / `nginx.conf` | 容器启动配置与 Nginx 反向代理示例 |
 | `wrangler.jsonc` | Cloudflare Workers 部署配置 |
-| `docs/guide.md` | 凭据录入、手机调用和排错指南 |
+| [docs/GUIDE.md](docs/GUIDE.md) | 凭据录入、手机调用和排错指南 |
+| `LICENSE` | Apache License 2.0 许可证 |
 
 真实配置 `.dev.vars`、用户数据 `.local-users.json`、日志和 `ssl/` 证书目录均保留在本机，不提交到 Git。
 
@@ -124,15 +125,15 @@ docker compose up -d
 proxy_pass http://127.0.0.1:8787;
 ```
 
-Nginx 在 `2000` 端口提供 HTTPS：
+Nginx 在标准 `443` 端口提供 HTTPS，并将 `80` 端口的 HTTP 请求重定向到 HTTPS。示例同时监听 IPv4 和 IPv6，仅启用 TLS 1.2 / 1.3：
 
-仓库中的 `nginx.conf` 仅作为示例，使用前请将 `example.com`、证书路径和监听端口替换为自己的配置。按示例端口访问：
+仓库中的 `nginx.conf` 仅作为示例，应通过主配置的 `http` 上下文加载（例如放入 `/etc/nginx/conf.d/`）。使用前将 `example.com` 和证书路径替换为自己的配置；示例证书路径采用 Let's Encrypt 常见目录结构，需提前准备有效证书。访问时无需填写端口：
 
 ```text
-https://example.com:2000/
+https://example.com/
 ```
 
-若外层路由器或负载均衡器把标准 HTTPS 端口转发到 `2000`，则可以省略 URL 中的端口。
+保存配置后，执行 `nginx -t` 检查配置，通过后执行 `nginx -s reload` 重新加载。
 
 查看日志或停止：
 
